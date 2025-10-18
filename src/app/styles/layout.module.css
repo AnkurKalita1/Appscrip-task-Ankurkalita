@@ -1,0 +1,295 @@
+/* --- Header Styles --- */
+.header {
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 5%;
+  background-color: #fff;
+  position: relative; /* Needed for mobile nav positioning */
+}
+
+.headerInner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.headerLeft {
+  justify-self: start;
+}
+
+.headerRight {
+  justify-self: end;
+}
+
+.logo1 , .logo {
+  font-weight: bold;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-align: center;
+  margin: 20px;
+}
+
+
+.desktopNav {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.desktopNav a {
+  text-decoration: none;
+  color: #000;
+}
+
+.headerIcons {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.headerIcons button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger, .mobileNav, .mobileHeaderLeft, .mobileHeaderCenter, .mobileHeaderRight {
+  display: none;
+}
+
+
+/* --- Footer Styles --- */
+.footer {
+  background-color: #000;
+  color: #fff;
+  padding: 3rem 5%;
+}
+
+.footerContent {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.footerTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.footerSubscribe, .footerContact {
+  flex: 1;
+  min-width: 300px; /* Prevent excessive squishing */
+}
+
+.footerSubscribe h3, .footerContact h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footerSubscribe p {
+  margin-bottom: 1rem;
+  color: #e0e0e0;
+}
+
+.subscribeForm {
+  display: flex;
+}
+
+.subscribeForm input {
+  padding: 0.75rem;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  flex-grow: 1;
+}
+
+.subscribeForm input::placeholder {
+  color: #ccc;
+}
+
+.subscribeForm button {
+  padding: 0.75rem 1.5rem;
+  background: #fff;
+  color: #000;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.footerContact p {
+  margin-bottom: 0.5rem;
+}
+
+.currencyNote {
+  font-size: 0.8rem;
+  color: #ccc;
+  max-width: 200px;
+}
+
+.footerDivider {
+  border: none;
+  border-top: 1px solid #444;
+  margin: 2.5rem 0;
+}
+
+.footerMiddle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.footerColumn h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.footerColumn ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footerColumn li {
+  margin-bottom: 0.75rem;
+}
+
+.footerColumn a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footerColumn a:hover {
+  color: #aaa;
+}
+
+.socialIcons, .paymentIcons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.socialIcons svg {
+  border-radius: 50%;
+}
+
+.footerColumn h3:last-of-type {
+  margin-top: 2rem;
+}
+
+.footerBottom {
+  text-align: center;
+  color: #ccc;
+  font-size: 0.875rem;
+  padding-top: 2rem;
+}
+
+/* --- Responsive Styles --- */
+@media (max-width: 1024px) {
+  .logo1{
+    font-weight: bold;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-align: center;
+    margin: 20px;
+    display: none;
+  }
+  .headerInner {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .desktopNav, .headerLeft, .headerRight {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  
+  .mobileHeaderLeft, .mobileHeaderCenter, .mobileHeaderRight {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+  
+  .headerMid{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+
+  }
+
+  .mobileHeaderCenter {
+    justify-content: center;
+  }
+  
+  .mobileHeaderRight {
+    justify-content: flex-end;
+  }
+
+  .headerIcons {
+    gap: 1rem;
+  }
+
+  .mobileNav {
+    display: none; /* Default state */
+    position: absolute;
+    top: 100%; /* Position below the header */
+    left: 0;
+    width: 100%;
+    background-color: white;
+    flex-direction: column;
+    padding: 1rem 5%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    gap: 1rem;
+    z-index: 100;
+  }
+
+
+  .mobileNav.open {
+    display: flex; /* Shown when hamburger is clicked */
+  }
+
+  .mobileNav a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 600;
+    padding: 0.5rem 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .footerTop {
+    flex-direction: column;
+  }
+  .footerMiddle {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .subscribeForm {
+    flex-direction: column;
+  }
+  .subscribeForm button {
+    margin-top: 0.5rem;
+  }
+  .logo1{
+    display: none;
+  }
+}
+
